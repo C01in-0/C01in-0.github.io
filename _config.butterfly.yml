@@ -207,7 +207,7 @@ index_post_content:
 toc:
   post: true
   page: false
-  number: true
+  number: false
   expand: false
   # Only for post
   style_simple: false
@@ -1090,7 +1090,7 @@ inject:
      - <script defer src="/js/wallpaper-loader-v2.js?v=20260817-r10.3.2"></script>
      - <script defer src="/js/nav-lab-v2.js?v=20260901-r7"></script>
      - <script defer src="/js/ops-console-v1.8.js?v=20260901-r5"></script>
-     - <script defer src="/js/knowledge-atlas-v2.js?v=20260902-r5"></script>
+     - <script defer src="/js/knowledge-atlas-v2.js?v=20261216-r1"></script>
      - <script defer src="/js/article-glossary-v1.js?v=20260901-r3"></script>
      - <script defer src="/js/todo-board-v1.6.js?v=20260817-r10.3.2"></script>
      - <script defer src="/js/friend-network-v1.8.js?v=20260817-r10.3.2"></script>

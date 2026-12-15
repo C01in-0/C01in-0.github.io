@@ -41,7 +41,19 @@
                 { "name": "ZIP", "slug": "zip" },
                 { "name": "CRC32", "slug": "crc32" }
               ]
-            }
+            },
+            { "name": "无线电", "slug": "radio" },
+            { "name": "CCSDS", "slug": "ccsds" },
+            { "name": "ASN.1", "slug": "asn1" }
+          ]
+        },
+        {
+          "name": "Crypto",
+          "slug": "crypto",
+          "aliases": ["密码学"],
+          "children": [
+            { "name": "PBKDF2", "slug": "pbkdf2" },
+            { "name": "AES-GCM", "slug": "aes-gcm" }
           ]
         }
       ]
