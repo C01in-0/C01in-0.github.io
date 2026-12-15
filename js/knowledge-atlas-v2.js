@@ -594,9 +594,14 @@
       });
     });
 
-    related.forEach(item => {
-      positions.set(item.slug, { x: item.side === 'left' ? 122 : 778, y: 292 });
-    });
+    for (const side of ['left', 'right']) {
+      const column = related.filter(item => item.side === side);
+      const x = side === 'left' ? 122 : 778;
+      column.forEach((item, index) => {
+        const y = focus.y + (index - (column.length - 1) / 2) * 76;
+        positions.set(item.slug, { x, y });
+      });
+    }
     return positions;
   }
 
@@ -629,7 +634,7 @@
       ${mobileSection('上级路径', ancestorsInView, item => item === ancestorsInView.at(-1) ? '直接上级' : '上级路径')}
       ${mobileSection('当前节点', focus, () => '当前焦点')}
       ${mobileSection('下级节点', descendantsInView, item => item.level === 1 ? '直接下级' : `${concepts.get(item.parent)?.name || '下级'} / 延伸节点`)}
-      ${mobileSection('关联 · 最多 2 项', related, item => item.kind === 'cooccurrence' ? '文章共现' : '人工关联')}
+      ${mobileSection(`关联 · 最多 ${RELATED_BRANCH_LIMIT} 项`, related, item => item.kind === 'cooccurrence' ? '文章共现' : '人工关联')}
     </div>`;
   }
 
@@ -728,9 +733,10 @@
       x1: 450, y1: Math.max(46, highest - 42), x2: 450, y2: Math.min(590, lowest + 42),
       class: 'atlas-v2__hierarchy-spine'
     }));
+    const focusLabelY = Math.min(focus.y, ...related.map(item => positions.get(item.slug).y)) - 48;
     const bands = [
       ancestorItems.length && { label: 'UPSTREAM / 上级', y: highest - 38 },
-      { label: 'FOCUS / 当前', y: focus.y - 48 }
+      { label: 'FOCUS / 当前', y: focusLabelY }
     ].filter(Boolean);
     bands.forEach(band => {
       guides.appendChild(svgElement('line', { x1: 28, y1: band.y + 8, x2: 872, y2: band.y + 8, class: 'atlas-v2__hierarchy-rule' }));
@@ -741,7 +747,7 @@
     if (related.length) {
       const label = svgElement('text', {
         x: related.some(item => item.side === 'right') ? 868 : 32,
-        y: focus.y - 48,
+        y: focusLabelY,
         class: 'atlas-v2__hierarchy-label atlas-v2__hierarchy-label--related',
         'text-anchor': related.some(item => item.side === 'right') ? 'end' : 'start'
       });
