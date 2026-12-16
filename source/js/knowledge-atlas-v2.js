@@ -292,7 +292,7 @@
           .map(child => ({ slug: child, count: conceptUsage(child, sourcePosts) }))
           .filter(item => item.count)
           .sort((a, b) => b.count - a.count)
-          .slice(0, ROOT_PREVIEW_LIMIT)
+          .slice(0, root.previewLimit ?? ROOT_PREVIEW_LIMIT)
           .forEach(item => nodes.push({ slug: item.slug, role: 'concept', level: 2, hop: 2, weight: item.count }));
       });
       const visible = new Set(nodes.map(node => node.slug));
@@ -983,7 +983,7 @@
         if (hoverTag !== tag) return;
         hoverTag = '';
         root.querySelectorAll('.atlas-v2__edge').forEach(edge => edge.classList.remove('is-emphasized', 'is-muted'));
-        renderResults(root, graph, graph.articles);
+        renderResults(root, graph);
       };
       node.addEventListener('mouseenter', showRelated);
       node.addEventListener('focus', showRelated);
@@ -1015,7 +1015,8 @@
     `;
   }
 
-  async function renderResults(root, graph, list = graph.articles, hoverTag = '', animate = false) {
+  async function renderResults(root, graph, list, hoverTag = '', animate = false) {
+    list ??= concepts.get(state.tag)?.directOnly ? graph.directPosts : graph.articles;
     const result = root.querySelector('.atlas-v2__results');
     if (!result) return;
     const revision = ++resultsRevision;

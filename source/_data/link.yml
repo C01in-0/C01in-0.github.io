@@ -5,6 +5,7 @@
     - name: Colin (CSDN)
       link: https://blog.csdn.net/A_Cleaner
       avatar: /images/logo.png
+      tone: "129 129 188"
       descr: 欢迎各位师傅指教
 
 # 第二组：友情链接
@@ -14,39 +15,54 @@
     - name: Himekawa
       link: https://himekawa.top/
       avatar: https://himekawa.top/img/himekawa.jpg
+      thumbnail: /images/friends/himekawa.webp
+      tone: "133 152 192"
       descr: Never Settle
 
     - name: 一只枷锁
       link: https://blog.csdn.net/2402_84408069
       avatar: /images/jiasuo.jpg
-      descr: 早期的引路人
+      tone: "182 168 147"
+      descr: 很厉害的师傅
 
     - name: Asutaka
       link: https://www.asutaka.ink
       avatar: https://www.asutaka.ink/image/head.png
+      thumbnail: /images/friends/asutaka.webp
+      tone: "168 146 138"
       descr: 飞蛾总是飞向有光的地方
 
     - name: DannisKing
       link: https://dannisking.com
       avatar: https://dannisking.com/blog/img/brand/dannisking-avatar.png
+      thumbnail: /images/friends/dannisking.webp
+      tone: "175 14 31"
       descr: Beyond the known. Into the unknown.
 
     - name: miracle
       link: https://s1r1us.top/
       avatar: https://s1r1us.top/img/avatar.png
+      thumbnail: /images/friends/s1r1us.webp
+      tone: "220 194 90"
       descr: keep moving and moving
 
     - name: Xur0n
       link: https://xur0n.cn/
       avatar: https://xur0n.cn/img/profile-anime.webp
+      thumbnail: /images/friends/xur0n.webp
+      tone: "81 110 148"
       descr: 一半求知，一半记录，余下的交给时间。
 
     - name: Claujew
       link: https://claujew.cn
       avatar: https://claujew.cn/assets/images/avatar.jpg
+      thumbnail: /images/friends/claujew.webp
+      tone: "193 184 172"
       descr: Claujewの本我回廊，以此记述浮世陈事
 
     - name: Xinlv
       link: https://xinlv.online
       avatar: https://xinlv.online/wp-content/uploads/2026/11/1794766246-IMG_1775.jpg
+      thumbnail: /images/friends/xinlv.webp
+      tone: "81 110 148"
       descr: 我在被你杀死的路上，摘了一朵你最爱的白玫瑰。

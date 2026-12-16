@@ -1,0 +1,62 @@
+name: Colin
+school: 安徽大学 · 信息安全
+github: https://github.com/C01in-0
+email: C01in@qq.com
+headline: 兴致盎然的网安萌新
+# 分句处允许手机换行，桌面连成一句。
+recent:
+  - 近期在学习 UiAutomator2 的使用，
+  - 同时在复现 MobileWorldSafety。
+motto: 大大方方丢脸，兴致勃勃失败，昂首挺胸再来。
+tags:
+  - 卫戍协议糕手
+  - 红楼梦磕学家
+  - Mili 狂热粉丝
+  - 周树人小迷弟
+  - 只会 53231323 的吉他手
+  - 间歇性文艺青年
+music:
+  ここから立入禁止: https://www.bilibili.com/video/BV1bg4y1j7Mc/
+  Mili: https://www.bilibili.com/video/BV15s41197V3/
+  《汉密尔顿》: /posts/verse-notes.html#Non-Stop
+  《歌剧魅影》: https://www.bilibili.com/video/BV19g411H7v5/
+wishes:
+  title: 直到未竟之事，成为已行之路
+  goals:
+    - text: 发表一篇 CCF 推荐论文
+    - text: 做出一项完整的、令自己满意的项目
+    - text: 开发一款独立游戏
+  contests:
+    - { name: ISCC, date: '2026.07', result: 全国一等奖, done: true }
+    - { name: 安网杯, date: '2026.09', result: 二等奖, done: true }
+    - { name: CCSSSC, date: '2026.04', result: 区域三等奖 }
+    - { name: CISCN, date: '2025.12', result: 初赛 }
+    - { name: 强网杯, date: '2026.10', result: 选拔赛, rank: 359, total: 1760 }
+    - { name: XCTF }
+  trips:
+    - { text: 去看《汉密尔顿》亚洲巡演, id: hamilton }
+    - text: 去听周杰伦的演唱会
+  cities:
+    - { text: 南京, done: true }
+    - { text: 武汉, done: true }
+    - { text: 上海, done: true }
+    - { text: 成都 }
+    - { text: 深圳 }
+    - { text: 香港 }
+  universities:
+    - { text: 清华大学 }
+    - { text: 北京大学, done: true }
+    - { text: 南京大学 }
+    - { text: 复旦大学 }
+    - { text: 浙江大学 }
+    - { text: 上海交通大学 }
+    - { text: 中国科学技术大学 }
+
+# 仅给旧文补充事件日期与原文摘录。今后直接在 Hello World 文章中选填 milestone。
+milestones:
+  2:
+    date: '2026-03-15'
+    title: 博客上线
+    quote: 我突然想起七岁第一次拼成乐高的那个下午，当时的喜悦和成就感是何等强烈，韶华飞逝，岁月荏苒，如今展现在我眼前的，又是一个新的世界。
+    image: /images/about/march.webp
+    alt: 2026 年 3 月 15 日的小站首页

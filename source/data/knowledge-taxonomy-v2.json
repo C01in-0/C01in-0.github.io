@@ -13,6 +13,7 @@
     {
       "name": "CTF",
       "slug": "ctf",
+      "previewLimit": 4,
       "children": [
         {
           "name": "Pwn",
@@ -55,7 +56,8 @@
             { "name": "PBKDF2", "slug": "pbkdf2" },
             { "name": "AES-GCM", "slug": "aes-gcm" }
           ]
-        }
+        },
+        { "name": "AI", "slug": "ctf-ai", "directOnly": true }
       ]
     },
     {

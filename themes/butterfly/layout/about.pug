@@ -1,0 +1,112 @@
+extends includes/layout.pug
+
+block content
+  - const profile = site.data.about
+  - const w = profile.wishes
+  - const songs = profile.music
+  link(rel="stylesheet" href=url_for('/css/sheet.css'))
+  link(rel="stylesheet" href=url_for('/css/profile.css'))
+  script(type="module" data-pjax src=url_for('/js/profile.js'))
+
+  mixin icon(name, font='fas')
+    i(class=font+' fa-'+name aria-hidden="true")
+
+  mixin done
+    span.check(role="img" aria-label="已完成")
+      +icon('check')
+
+  mixin list(items)
+    each item in items
+      li(class=item.done ? 'done' : null)
+        = item.text
+        if item.done
+          +done
+
+  mixin song(name)
+    - const href = songs[name]
+    if href.startsWith('/')
+      a(href=url_for(href))= name
+    else
+      a(href=href target="_blank" rel="noopener noreferrer")= name
+
+  colin-profile#profile(data-view="tech")
+    section.intro
+      .identity
+        button.avatars(type="button" aria-label="切换到日常" aria-controls="biographies")
+          span.disc.blue
+            span.face
+              img(src=url_for('/images/about/colin.webp') alt="")
+          span.disc.shark
+            span.face
+              img(src=url_for('/images/about/shark.webp') alt="")
+        .id
+          .name
+            h2= profile.name
+            .contact
+              a(href=profile.github aria-label="GitHub" target="_blank" rel="noopener noreferrer")
+                +icon('github','fab')
+              a(href='mailto:'+profile.email aria-label="Email")
+                +icon('envelope','far')
+          span= profile.school
+      .stories#biographies(aria-live="polite")
+        .bio.research
+          p.rookie= profile.headline
+          p 目前的方向是 #[span AI &amp; Misc]，#[wbr]#[span.topic 有志于从事 #[span AI Agent] 开发与安全研究。]
+          p #{profile.recent[0]}#[wbr]#[span.topic= profile.recent[1]]
+        .bio.everyday(inert)
+          p 喜欢听 #[+song('ここから立入禁止')]、#[+song('Mili')]、周杰伦和#[span 许嵩的歌]，#[span.music 最近又迷上了#[+song('《汉密尔顿》')]和#[+song('《歌剧魅影》')]。]
+          p 本人也非常爱好文学，喜欢充满生机和力量感的文字，近期在回味#[span 《我的阿勒泰》]
+          p 同时是明日方舟七年老玩家，曾经痴迷于集成战略，现在沉迷卫戍协议hh。
+          .tags
+            each tag in profile.tags
+              span= tag
+    .motto= profile.motto
+    section.notes#wishes
+      h2= w.title
+      .lists
+        section
+          h3 #[+icon('seedling')]想做成的事
+          ul.tasks
+            +list(w.goals)
+        section
+          h3 #[+icon('paper-plane')]生活与远方
+          ul.tasks
+            +list(w.trips)
+          ol.route
+            +list(w.cities)
+        section.competition
+          h3 #[+icon('flag')]竞赛足迹
+          ul
+            each race in w.contests
+              li
+                strong= race.name
+                time= race.date
+                if race.result
+                  span
+                    = race.result
+                    if race.rank
+                      |  #[em= race.rank]#[i /]#[em= race.total]
+                    if race.done
+                      +done
+                else
+                  span.none —
+        section
+          h3 #[+icon('building-columns')]参观高校
+          ul.schools
+            +list(w.universities)
+    section.history
+      .heading
+        h2 Hello World
+        a(href=url_for('/categories/Hello-World/')) 全部记录 #[+icon('arrow-right')]
+      each post in aboutTimeline()
+        .event
+          time(datetime=post.date)= post.date.replaceAll('-', '.')
+          .copy
+            strong
+              a(href=post.url) #{post.title} #[+icon('arrow-up-right-from-square')]
+            if post.quote
+              p= post.quote
+          if post.image
+            figure
+              a(href=post.url aria-label=post.title)
+                img(src=url_for(post.image) alt=post.alt || '')

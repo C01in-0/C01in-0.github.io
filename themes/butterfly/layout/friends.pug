@@ -1,0 +1,28 @@
+extends includes/layout.pug
+
+block content
+  link(rel="stylesheet" href=url_for('/css/sheet.css'))
+  link(rel="stylesheet" href=url_for('/css/friends.css'))
+  script(type="module" data-pjax src=url_for('/js/friends.js'))
+  friend-directory#links(aria-label="友链")
+    each group, n in site.data.link
+      section(class=n === 0 ? 'self' : 'friends')
+        .heading
+          h2= group.class_name
+          if n && group.class_desc
+            p= group.class_desc
+        ul
+          each person, index in group.link_list
+            - const entry = friendEntry(person)
+            li(style='--tone:'+(person.tone || '81 110 148')+';--order:'+Math.floor(index/2))
+              a.peer(id=entry.id href=person.link target="_blank" rel="noopener noreferrer")
+                span.portrait
+                  span.photo
+                    img(width="64" height="64" src=url_for(person.thumbnail || person.avatar) alt="")
+                span.info
+                  span.byline
+                    strong= person.name
+                    small= entry.host
+                    svg.arrow(width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true")
+                      path(d="M5 19 19 5 M6 5h13v13")
+                  span.desc= person.descr

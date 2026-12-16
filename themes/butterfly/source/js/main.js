@@ -31,12 +31,14 @@ document.addEventListener('DOMContentLoaded', () => {
       btf.animateIn(document.getElementById('menu-mask'), 'to_show 0.5s')
       document.getElementById('sidebar-menus').classList.add('open')
       mobileSidebarOpen = true
+      document.getElementById('sidebar-menus').inert = false
     },
     close: () => {
       btf.overflowPaddingR.remove()
       btf.animateOut(document.getElementById('menu-mask'), 'to_hide 0.5s')
       document.getElementById('sidebar-menus').classList.remove('open')
       mobileSidebarOpen = false
+      document.getElementById('sidebar-menus').inert = true
     }
   }
 

@@ -14,6 +14,7 @@ knowledge:
   - 提示词注入
   - 隐写
   - CTF
+  - ctf-ai
   - LLM
   - LLM Agent
   - AI 安全
