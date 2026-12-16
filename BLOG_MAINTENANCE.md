@@ -198,7 +198,7 @@ git diff --check
 
 ## 2026-12-16 关于、友链与 CTF 索引
 
-- `/about/` 默认技术面，切换头像查看日常。资料和心愿在 `source/_data/about.yml`，简介排版在 `themes/butterfly/layout/about.pug`，时间轴从 Hello World 分类生成。`/todo/` 跳到 `/about/#wishes`，不再生成旧待办数据。
+- `/about/` 默认技术面，切换头像查看日常。资料和心愿在 `source/_data/about.yml`，简介排版在 `themes/butterfly/layout/about.pug`，时间轴从 Hello World 分类生成。`/todo/` 跳到 `/about/#wishes`，不再生成旧待办数据。原地址在删除后仍能返回缓存，因此保留静态空对象 `source/data/todo.json` 覆盖旧内容。
 - `source/_data/link.yml` 仍按个人空间、友情链接分组，thumbnail 可选。搜索索引随构建生成。CTF 的 AI 分支只收录直接标注 `ctf-ai` 的题解。
 - 发布基线为 source `c3d5669`、main `0a41883`。保留线上文章和检索内容，只替换公共导航、脚本引用、相关页面及索引。两分支文章仍有差异，全量部署前先核对。回退可分别还原本次提交。
 - 本地 clean、build 和 12 个 QA 用例通过，另测了 390 / 1440 宽度的身份切换、友链头像、搜索高亮、旧待办跳转和两篇 AI 题解。
