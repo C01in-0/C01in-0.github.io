@@ -1,0 +1,77 @@
+/* The wallpaper and page title are Butterfly's. Only the two sheets use this frame. */
+#body-wrap:is(.type-link,.type-about) #page-header {
+  height:clamp(178px,26vh,298px);
+  min-height:0;
+}
+#body-wrap:is(.type-link,.type-about) #page-header::before { background:transparent !important }
+#body-wrap:is(.type-link,.type-about) #page-site-info {
+  top:calc(50% + 15px);transform:translateY(-50%);padding:0;
+}
+#body-wrap:is(.type-link,.type-about) #site-title {
+  font-size:35px;letter-spacing:.07em;text-shadow:0 2px 10px #102a4373;
+}
+html.ops-nav-scrolled[data-ops-nav-mode] #body-wrap:is(.type-link,.type-about) #page-header.nav-fixed #nav {
+  background:rgba(26,51,72,.87) !important;
+  -webkit-backdrop-filter:blur(16px) !important;backdrop-filter:blur(16px) !important;
+  box-shadow:0 1px #ecfaff2b !important;
+}
+#body-wrap:is(.type-link,.type-about) #content-inner {
+  display:block;max-width:none;width:100%;padding:0 0 22px;animation:none;
+}
+:is(#links,#profile) {
+  --ink:#102338;
+  --text:#21394f;
+  --muted:#385269;
+  --link:#075679;
+  --rule:#324e6736;
+  --sheet:linear-gradient(158deg,rgba(247,251,255,.57),rgba(239,247,255,.62) 48%,rgba(230,242,253,.68));
+  --edge:#ffffff84;
+  --glint:#ffffffb5;
+  --mono:"Fira Code",Consolas,monospace;
+  --prose:"Noto Serif SC","Songti SC",SimSun,serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --inset:38px;
+
+  display:block;position:relative;isolation:isolate;box-sizing:border-box;
+  width:min(948px,100% - 64px);margin:0 auto;
+  padding:22px var(--inset) 34px;
+  color:var(--ink);
+  font:15px/1.65 var(--ops-v2-ui-font,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif);
+  background:var(--sheet);
+  -webkit-backdrop-filter:blur(20px) saturate(108%);
+  backdrop-filter:blur(20px) saturate(108%);
+  border:1px solid var(--edge);border-radius:14px;
+  box-shadow:inset 0 1px var(--glint),0 2px 5px #0b223312,0 18px 44px -14px #0b253749;
+  scroll-margin-top:18px;
+}
+[data-theme=dark] :is(#links,#profile) {
+  --ink:#f3f8ff;
+  --text:#e0eaf6;
+  --muted:#c1d6e8;
+  --link:#aae6ff;
+  --rule:#acd2eb42;
+  --sheet:linear-gradient(158deg,#102339b3,#0c1e30cc 90%);
+  --edge:#bfdfff37;
+  --glint:#e6f6ff29;
+}
+:is(#links,#profile) * { box-sizing:border-box }
+:is(#links,#profile) :is(h1,h2,h3,p,ul,ol,li,figure) { margin:0;padding:0;list-style:none }
+:is(#links,#profile) h2 { font-size:19px;font-weight:650;line-height:1.5;color:var(--ink) }
+:is(#links,#profile) :focus-visible { outline:2px solid var(--link);outline-offset:3px }
+#body-wrap:is(.type-link,.type-about) #rightside .fa-spin { animation:none }
+@media(max-width:996px) {
+  :is(#links,#profile) { --inset:26px;width:calc(100% - 36px) }
+}
+@media(max-width:700px) {
+  #body-wrap:is(.type-link,.type-about) #page-header { height:clamp(148px,20vh,207px) }
+  #body-wrap:is(.type-link,.type-about) #site-title { font-size:28px }
+  #body-wrap:is(.type-link,.type-about) #rightside { right:3px }
+  #body-wrap:is(.type-link,.type-about) #rightside button { width:32px }
+  :is(#links,#profile) { --inset:clamp(16px,5vw,28px);width:calc(100% - 26px);padding-block:21px 24px }
+  :is(#links,#profile) h2 { font-size:17px }
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(#links,#profile) *, :is(#links,#profile) *::before, :is(#links,#profile) *::after {
+    animation:none !important;transition:none !important;
+  }
+}

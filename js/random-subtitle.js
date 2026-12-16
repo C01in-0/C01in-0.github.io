@@ -48,6 +48,7 @@
         if (isRebuilding) return;
         var subtitleEl = document.getElementById('subtitle');
         var subtitleWrap = document.getElementById('site-subtitle'); 
+        if (!subtitleEl && !subtitleWrap) return;
         if (!subtitleEl || typeof Typed === 'undefined') {
             if (retryCount < 40) { setTimeout(function() { triggerRandomSubtitle(retryCount + 1); }, 50); } 
             else if (subtitleWrap) { subtitleWrap.classList.add('colin-ready'); }
@@ -71,15 +72,18 @@
         else text = "Fly, Fly, Fly To Sky";
         
         setTimeout(function() {
+            if (!subtitleEl.isConnected) return;
             if (subtitleWrap) subtitleWrap.classList.add('colin-ready');
             if (isEasterEgg) {
                 subtitleEl.innerText = "你明明记得我，不是吗？";
                 subtitleEl.classList.add('glitch-active');
                 setTimeout(function() {
+                    if (!subtitleEl.isConnected) return;
                     subtitleEl.classList.remove('glitch-active');
                     scrambleEffect(subtitleEl, " ".repeat(12), 600, function() {
+                        if (!subtitleEl.isConnected) return;
                         subtitleEl.innerText = '';
-                        customTyped = new Typed('#subtitle', {
+                        customTyped = new Typed(subtitleEl, {
                             strings: [text],
                             typeSpeed: 75,
                             showCursor: true,
@@ -90,7 +94,7 @@
                     });
                 }, 1200); 
             } else {
-                customTyped = new Typed('#subtitle', {
+                customTyped = new Typed(subtitleEl, {
                     strings: [text],
                     typeSpeed: 75,
                     showCursor: true,

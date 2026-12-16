@@ -528,7 +528,7 @@ window.addEventListener('load', () => {
     if (GLOBAL_CONFIG.localSearch.preload) {
       localSearch.fetchData()
     }
-    localSearch.highlightSearchWords(document.getElementById('article-container'))
+    localSearch.highlightSearchWords(document.querySelector('#article-container, #links'))
 
     // Pagination event delegation - only add if pagination is enabled
     if (enablePagination) {
@@ -561,7 +561,7 @@ window.addEventListener('load', () => {
   // pjax
   window.addEventListener('pjax:complete', () => {
     !btf.isHidden($searchMask) && closeSearch()
-    localSearch.highlightSearchWords(document.getElementById('article-container'))
+    localSearch.highlightSearchWords(document.querySelector('#article-container, #links'))
     searchClickFn()
   })
 })

@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>关于 | Colin</title><meta name="author" content="Colin"><meta name="copyright" content="Colin"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Colin · 安徽大学信息安全，关注 AI Agent 安全。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="关于">
+<meta property="og:url" content="http://c01in.com/about/index.html">
+<meta property="og:site_name" content="Colin">
+<meta property="og:description" content="Colin · 安徽大学信息安全，关注 AI Agent 安全。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://c01in.com/images/logo.png">
+<meta property="article:published_time" content="2026-12-16T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-16T12:17:17.241Z">
+<meta property="article:author" content="Colin">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://c01in.com/images/logo.png"><script type="application/ld+json"></script><link rel="shortcut icon" href="/images/logo.png"><link rel="canonical" href="http://c01in.com/about/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css?v=20260817-r10.3.2"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+
+
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+
+
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+
+
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.xml","preload":false,"top_n_per_article":1,"unescape":true,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '关于',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'about'
+}</script><script>document.documentElement.classList.add('ops-wallpaper-gated')</script><link rel="preload" as="image" href="/images/littleblogwallpaper-ui-v1.jpg?v=20260817-r10.3.2" fetchpriority="high"><link rel="stylesheet" href="/css/custom.css?v=20260817-r10.3.2"><link rel="stylesheet" href="/css/ops-fonts-r9.css?v=20260817-r10.3.2"><link rel="stylesheet" href="/css/ops-v1.5.css?v=20260817-r10.3.2"><link rel="stylesheet" href="/css/ops-v1.6.css?v=20260817-r10.3.2"><link rel="stylesheet" href="/css/ops-v1.7.css?v=20260817-r10.3.2"><link rel="stylesheet" href="/css/ops-v1.8.css?v=20260817-r10.3.2"><link rel="stylesheet" href="/css/ops-v1.9.css?v=20260817-r10.3.2"><link rel="stylesheet" href="/css/ops-v2.0.css?v=20260902-r9"><link rel="stylesheet" href="/css/article-glossary-v1.css?v=20260901-r2"><script src="/js/random-subtitle.js?v=20261216-navigation"></script><meta name="generator" content="Hexo 8.1.1"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/images/littleblogwallpaper-ui-v1.jpg);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus" inert="inert"><div class="avatar-img text-center"><img src="/images/logo.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">17</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">6</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">36</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/knowledge/"><i class="fa-fw fas fa-compass"></i><span> 索引</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div></div></div><div class="page type-about" id="body-wrap"><header class="not-home-page" id="page-header" style="background-image: url(/images/littleblogwallpaper-ui-v1.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/images/logo.png" alt="Logo" loading='lazy'><span class="site-name">Colin</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/knowledge/"><i class="fa-fw fas fa-compass"></i><span> 索引</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> 关于</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="page-site-info"><h1 id="site-title">关于</h1></div></header><main class="layout hide-aside" id="content-inner"><link rel="stylesheet" href="/css/sheet.css"><link rel="stylesheet" href="/css/profile.css"><script type="module" data-pjax src="/js/profile.js"></script><colin-profile id="profile" data-view="tech"><section class="intro"><div class="identity"><button class="avatars" type="button" aria-label="切换到日常" aria-controls="biographies"><span class="disc blue"><span class="face"><img src="/images/about/colin.webp" alt="" loading='lazy'></span></span><span class="disc shark"><span class="face"><img src="/images/about/shark.webp" alt="" loading='lazy'></span></span></button><div class="id"><div class="name"><h2>Colin</h2><div class="contact"><a href="https://github.com/C01in-0" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i></a><a href="mailto:C01in@qq.com" aria-label="Email"><i class="far fa-envelope" aria-hidden="true"></i></a></div></div><span>安徽大学 · 信息安全</span></div></div><div class="stories" id="biographies" aria-live="polite"><div class="bio research"><p class="rookie">兴致盎然的网安萌新</p><p>目前的方向是 <span>AI &amp; Misc</span>，<wbr><span class="topic">有志于从事 <span>AI Agent</span> 开发与安全研究。</span></p><p>近期在学习 UiAutomator2 的使用，<wbr><span class="topic">同时在复现 MobileWorldSafety。</span></p></div><div class="bio everyday" inert><p>喜欢听 <a href="https://www.bilibili.com/video/BV1bg4y1j7Mc/" target="_blank" rel="noopener noreferrer">ここから立入禁止</a>、<a href="https://www.bilibili.com/video/BV15s41197V3/" target="_blank" rel="noopener noreferrer">Mili</a>、周杰伦和<span>许嵩的歌</span>，<span class="music">最近又迷上了<a href="/posts/verse-notes.html#Non-Stop">《汉密尔顿》</a>和<a href="https://www.bilibili.com/video/BV19g411H7v5/" target="_blank" rel="noopener noreferrer">《歌剧魅影》</a>。</span></p><p>本人也非常爱好文学，喜欢充满生机和力量感的文字，近期在回味<span>《我的阿勒泰》</span></p><p>同时是明日方舟七年老玩家，曾经痴迷于集成战略，现在沉迷卫戍协议hh。</p><div class="tags"><span>卫戍协议糕手</span><span>红楼梦磕学家</span><span>Mili 狂热粉丝</span><span>周树人小迷弟</span><span>只会 53231323 的吉他手</span><span>间歇性文艺青年</span></div></div></div></section><div class="motto">大大方方丢脸，兴致勃勃失败，昂首挺胸再来。</div><section class="notes" id="wishes"><h2>直到未竟之事，成为已行之路</h2><div class="lists"><section><h3><i class="fas fa-seedling" aria-hidden="true"></i>想做成的事</h3><ul class="tasks"><li>发表一篇 CCF 推荐论文</li><li>做出一项完整的、令自己满意的项目</li><li>开发一款独立游戏</li></ul></section><section><h3><i class="fas fa-paper-plane" aria-hidden="true"></i>生活与远方</h3><ul class="tasks"><li>去看《汉密尔顿》亚洲巡演</li><li>去听周杰伦的演唱会</li></ul><ol class="route"><li class="done">南京<span class="check" role="img" aria-label="已完成"><i class="fas fa-check" aria-hidden="true"></i></span></li><li class="done">武汉<span class="check" role="img" aria-label="已完成"><i class="fas fa-check" aria-hidden="true"></i></span></li><li class="done">上海<span class="check" role="img" aria-label="已完成"><i class="fas fa-check" aria-hidden="true"></i></span></li><li>成都</li><li>深圳</li><li>香港</li></ol></section><section class="competition"><h3><i class="fas fa-flag" aria-hidden="true"></i>竞赛足迹</h3><ul><li><strong>ISCC</strong><time>2026.07</time><span>全国一等奖<span class="check" role="img" aria-label="已完成"><i class="fas fa-check" aria-hidden="true"></i></span></span></li><li><strong>安网杯</strong><time>2026.09</time><span>二等奖<span class="check" role="img" aria-label="已完成"><i class="fas fa-check" aria-hidden="true"></i></span></span></li><li><strong>CCSSSC</strong><time>2026.04</time><span>区域三等奖</span></li><li><strong>CISCN</strong><time>2025.12</time><span>初赛</span></li><li><strong>强网杯</strong><time>2026.10</time><span>选拔赛 <em>359</em><i>/</i><em>1760</em></span></li><li><strong>XCTF</strong><time></time><span class="none">—</span></li></ul></section><section><h3><i class="fas fa-building-columns" aria-hidden="true"></i>参观高校</h3><ul class="schools"><li>清华大学</li><li class="done">北京大学<span class="check" role="img" aria-label="已完成"><i class="fas fa-check" aria-hidden="true"></i></span></li><li>南京大学</li><li>复旦大学</li><li>浙江大学</li><li>上海交通大学</li><li>中国科学技术大学</li></ul></section></div></section><section class="history"><div class="heading"><h2>Hello World</h2><a href="/categories/Hello-World/">全部记录 <i class="fas fa-arrow-right" aria-hidden="true"></i></a></div><div class="event"><time datetime="2026-03-15">2026.03.15</time><div class="copy"><strong><a href="/posts/5501a000.html">博客上线 <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></strong><p>我突然想起七岁第一次拼成乐高的那个下午，当时的喜悦和成就感是何等强烈，韶华飞逝，岁月荏苒，如今展现在我眼前的，又是一个新的世界。</p></div><figure><a href="/posts/5501a000.html" aria-label="博客上线"><img src="/images/about/march.webp" alt="2026 年 3 月 15 日的小站首页" loading='lazy'></a></figure></div></section></colin-profile></main><footer id="footer" style="background-image: url(/images/littleblogwallpaper-ui-v1.jpg);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By Colin</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4-about"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script defer src="/js/wallpaper-loader-v2.js?v=20260817-r10.3.2"></script><script defer src="/js/nav-lab-v2.js?v=20260901-r7"></script><script defer src="/js/ops-console-v1.8.js?v=20261216-about"></script><script defer src="/js/knowledge-atlas-v2.js?v=20261216-r2"></script><script defer src="/js/article-glossary-v1.js?v=20260901-r3"></script><script src="/vendor/pjax/pjax.min.js?v=20260817-r10.3.2" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="/js/ops-deferred-metrics.js?v=20260817-r10.3.2"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章..." type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.4-about"></script></div></div></body></html>

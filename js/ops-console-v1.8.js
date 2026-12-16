@@ -7,11 +7,12 @@
   var searchEntries;
   var activeIndex = 0;
 
+  var returnTo, friendIndex;
   var commands = [
     { title: '首页', subtitle: '最近更新', url: '/', icon: 'fa-home', keywords: 'home 首页 主页' },
     { title: '归档', subtitle: '时间索引', url: '/archives/', icon: 'fa-archive', keywords: 'archive archives 归档 文章' },
     { title: '索引', subtitle: '分类与标签', url: '/knowledge/', icon: 'fa-compass', keywords: 'knowledge categories tags 分类 标签 索引' },
-    { title: '待办', subtitle: '未竟之事', url: '/todo/', icon: 'fa-check-square', keywords: 'todo task 任务 待办' }
+    { title: '关于', subtitle: 'Colin', url: '/about/', icon: 'fa-user', keywords: 'about colin todo task 愿望 待办 关于' }
   ];
 
   var categoryIcons = {
@@ -78,11 +79,11 @@
       palette.id = 'ops-command-palette';
       palette.hidden = true;
       palette.innerHTML = [
-        '<button class="ops-command-backdrop" type="button" aria-label="关闭搜索"></button>',
+        '<button class="ops-command-backdrop" tabindex="-1" type="button" aria-label="关闭搜索"></button>',
         '<section class="ops-command-shell" role="dialog" aria-modal="true" aria-label="文章搜索">',
         '  <div class="ops-command-input-row">',
         '    <i class="fas fa-search" aria-hidden="true"></i>',
-        '    <input id="ops-command-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题、正文、分类或标签">',
+        '    <input id="ops-command-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜索标题、正文、标签或友链">',
         '    <button class="ops-command-esc" type="button" aria-label="关闭搜索">ESC</button>',
         '  </div>',
         '  <div class="ops-command-results" role="listbox"></div>',
@@ -98,6 +99,9 @@
     results = palette.querySelector('.ops-command-results');
     if (input.dataset.opsBound !== 'true') {
       input.dataset.opsBound = 'true';
+      results.addEventListener('click', function(event) {
+        if (event.target.closest('a')) closePalette(false);
+      });
       input.addEventListener('input', function () {
         activeIndex = 0;
         renderResults(input.value);
@@ -167,13 +171,11 @@
 
   function annotatePage() {
     var path = window.location.pathname;
-    var isTodo = /^\/todo\/?(?:index\.html)?$/.test(path);
     var isKnowledge = /^\/(?:knowledge|tags|categories)\/?(?:index\.html)?$/.test(path);
     var isLink = /^\/link\/?(?:index\.html)?$/.test(path);
-    document.documentElement.classList.toggle('ops-page-todo', isTodo);
     document.documentElement.classList.toggle('ops-page-knowledge', isKnowledge);
     document.documentElement.classList.toggle('ops-page-link', isLink);
-    document.documentElement.classList.toggle('ops-subpage', isTodo || isKnowledge || /^\/(?:link|archives)\//.test(path));
+    document.documentElement.classList.toggle('ops-subpage', isKnowledge || /^\/(?:link|archives)\//.test(path));
   }
 
   function parseSearchXml(xmlText) {
@@ -262,8 +264,10 @@
       paintItems(commands, '');
       return;
     }
-    loadSearchEntries().then(function (entries) {
-      var filtered = commands.concat(entries).filter(function (item) {
+    friendIndex ??= fetch('/data/friends.json').then(response => response.json()).catch(() => []);
+    Promise.all([loadSearchEntries(), friendIndex]).then(function ([entries, friends]) {
+      if (clean(input.value).toLowerCase() !== normalized) return;
+      var filtered = commands.concat(friends, entries).filter(function (item) {
         return [item.title, item.subtitle, item.keywords].join(' ').toLowerCase().indexOf(normalized) !== -1;
       }).map(function (item) {
         if (item.type !== 'article') return item;
@@ -282,6 +286,8 @@
 
   function openPalette() {
     createPalette();
+    if (!palette.hidden) return;
+    returnTo = document.activeElement;
     palette.hidden = false;
     document.body.classList.add('ops-palette-open');
     activeIndex = 0;
@@ -290,10 +296,11 @@
     window.setTimeout(function () { input.focus(); }, 30);
   }
 
-  function closePalette() {
+  function closePalette(restore) {
     if (!palette) return;
     palette.hidden = true;
     document.body.classList.remove('ops-palette-open');
+    if (restore !== false && returnTo?.isConnected) returnTo.focus({preventScroll:true});
   }
 
   function bindSearchTrigger() {
@@ -315,7 +322,11 @@
     }
     if (!palette || palette.hidden) return;
     var items = results.querySelectorAll('.ops-command-item');
-    if (event.key === 'Escape') {
+    if (event.key === 'Tab') {
+      const end = items[items.length-1] || palette.querySelector('.ops-command-esc');
+      if (event.shiftKey && document.activeElement === input) {event.preventDefault();end.focus();}
+      if (!event.shiftKey && document.activeElement === end) {event.preventDefault();input.focus();}
+    } else if (event.key === 'Escape') {
       event.preventDefault();
       closePalette();
     } else if (event.key === 'ArrowDown' && items.length) {
@@ -326,7 +337,7 @@
       event.preventDefault();
       activeIndex = (activeIndex - 1 + items.length) % items.length;
       updateActiveItem();
-    } else if (event.key === 'Enter' && items[activeIndex]) {
+    } else if (event.key === 'Enter' && event.target === input && items[activeIndex]) {
       event.preventDefault();
       items[activeIndex].click();
     }

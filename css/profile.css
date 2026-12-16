@@ -1,0 +1,250 @@
+#profile {
+  --muted:#263e54;
+  --mark:#174d6d;
+  --warm:#753c22;
+  --done:#086153;
+  --space:clamp(32px,5vw,72px);
+  padding-block:31px 36px;
+  color:var(--text);
+}
+[data-theme="dark"] #profile { --muted:#c1d6e8;--mark:#a5dfff;--warm:#ffcd9c;--done:#8ce3d9 }
+#profile[data-view="life"] { --mark:var(--warm) }
+#profile a { color:inherit;text-decoration:none;transition:color .2s }
+#profile a:hover { color:var(--link) }
+#profile :is(.identity,.name,.contact,.motto,.heading,h3,.event),#profile .contact a { display:flex;align-items:center }
+#profile .intro {
+  display:grid;grid-template-columns:194px minmax(0,1fr);
+  gap:var(--inset);align-items:center;
+}
+#profile .identity {
+  flex-direction:column;align-items:flex-start;justify-content:center;
+  gap:22px;border-right:1px solid var(--rule);
+}
+#profile .name { gap:17px }
+#profile .name h2 { font-size:28px;line-height:1.2;letter-spacing:-1px;font-weight:700 }
+#profile .id>span { color:var(--muted);font-size:14px;display:block;margin-top:4px;letter-spacing:.02em }
+#profile .contact { gap:9px;margin-top:3px;color:var(--muted) }
+#profile .contact a { justify-content:center;width:26px;height:30px;font-size:16px }
+#profile .contact small { display:none }
+#profile .contact a:hover { transform:translateY(-1px) }
+
+/* One hit area, two portraits. Their centres stay inside the panel. */
+#profile .avatars {
+  --size:66px;
+  position:relative;flex:none;display:block;
+  width:calc(var(--size) * 1.48);height:var(--size);
+  border:0;background:none;padding:0;isolation:isolate;border-radius:35px;
+  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+#profile .disc {
+  position:absolute;inset:0 auto 0 0;
+  width:var(--size);height:var(--size);pointer-events:none;
+  transform-origin:87% 56%;transform:rotate(0turn);
+}
+#profile .face {
+  width:100%;height:100%;overflow:hidden;transform:rotate(0turn) scale(1);
+  display:block;border:2.5px solid #f9fcff;border-radius:50%;
+  background:linear-gradient(155deg,#9fcee8,#e2eefd);
+  box-shadow:0 2px 5px #15324633,0 5px 14px -5px #173b5733;
+
+}
+#profile .disc img { display:block;width:100%;height:100%;object-fit:cover }
+#profile .blue img { object-position:20% 50%;transform:scale(1.06) translateX(2%) }
+#profile[data-view="tech"] .shark { --arc:-.5turn }
+#profile[data-view="life"] .blue { --arc:.5turn }
+#profile[data-view="tech"] .shark, #profile[data-view="life"] .blue { transform:rotate(var(--arc)) }
+#profile[data-view="tech"] .shark .face, #profile[data-view="life"] .blue .face {
+  transform:rotate(calc(-1 * var(--arc))) scale(.43);
+  box-shadow:0 0 0 1px white,0 5px 12px #15324650;
+}
+#profile .avatars:active { scale:.975 }
+#profile .stories { display:grid;min-width:0;align-items:center }
+#profile .bio {
+  grid-area:1/1;min-width:0;line-height:1.86;
+  overflow-wrap:anywhere;text-wrap:pretty;line-break:strict;
+}
+#profile .bio[inert] { opacity:0;visibility:hidden;pointer-events:none;translate:0 4px }
+#profile .rookie { font-size:19px;line-height:1.55;font-weight:650;color:var(--ink);margin-bottom:10px;letter-spacing:.01em }
+#profile .research { font-size:15.5px;line-height:1.92 }
+#profile .research p:not(.rookie) + p { margin-top:8px }
+#profile .research span:not(.topic) { font-weight:600;color:var(--mark);white-space:nowrap }
+#profile .everyday a {
+  color:var(--warm);text-decoration:underline;text-underline-offset:.23em;
+  text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--warm) 32%,transparent);
+}
+#profile .everyday a:hover { text-decoration-color:currentColor }
+#profile .everyday p { text-wrap:balance }
+#profile .everyday .music { display:block }
+#profile .everyday a,#profile .everyday span { white-space:nowrap }
+#profile .everyday p+p { margin-top:2px }
+#profile .tags {
+  display:grid;grid-template-columns:repeat(3,max-content);gap:0 23px;margin-top:10px;
+  font-size:12.5px;line-height:1.9;color:var(--muted);
+}
+#profile .tags span { white-space:nowrap }
+#profile .tags span::before { content:"#";font:12px var(--mono);color:var(--warm);margin-right:4px;opacity:.8 }
+#profile .motto {
+  margin:25px 0 28px;gap:18px;color:var(--mark);
+  font:500 16px/1.65 var(--prose);letter-spacing:.07em;text-wrap:balance;text-align:center;
+}
+#profile .motto::before,#profile .motto::after { content:"";flex:1;height:1px;background:var(--rule) }
+
+/* The notes and timeline have a single, shared reading order. */
+#profile .notes { scroll-margin-top:76px }
+#profile .notes h2 { font-size:20px }
+#profile .lists {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px var(--space);
+  margin-top:22px;font-size:14.5px;
+}
+#profile h3 { gap:9px;color:var(--ink);font-weight:650;font-size:16px;line-height:1.6;margin-bottom:11px }
+#profile h3 i { font-size:14px;color:var(--mark);width:16px;text-align:center }
+#profile :is(.tasks,.schools) li { display:flex;align-items:baseline;gap:10px;line-height:2.18 }
+#profile .tasks li::before {
+  content:"";width:10px;height:10px;flex-shrink:0;
+  border:1.2px solid var(--muted);border-radius:50%;opacity:.77;
+}
+#profile .competition li {
+  display:grid;grid-template-columns:minmax(61px,1fr) minmax(64px,1fr) minmax(113px,1.36fr);
+  align-items:center;min-height:35px;border-bottom:1px solid var(--rule);column-gap:4px;
+}
+#profile .competition li:first-child { margin-top:-4px }
+#profile strong { font-weight:600;color:var(--ink) }
+#profile time,#profile .competition em { font:400 12.5px/1.7 var(--mono);color:var(--muted) }
+#profile .competition em { color:inherit }
+#profile .competition span>i:not(.fas) { font:400 12px var(--mono);margin:0 2px;color:var(--muted) }
+#profile .competition .check { margin-left:8px }
+#profile .none { color:var(--muted) }
+#profile .check { color:var(--done);font-size:12px;line-height:1 }
+#profile .schools { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:11px }
+#profile .schools li { gap:6px;line-height:2.35 }
+#profile .schools li::before { content:"";width:4px;height:4px;border-radius:50%;background:var(--muted);opacity:.55;align-self:center }
+#profile .schools li.done::before { background:var(--done);opacity:1 }
+#profile .route { display:grid;grid-template-columns:repeat(6,1fr);margin:12px -10px 0;font-size:13px;color:var(--muted) }
+#profile .route li { position:relative;text-align:center;padding-top:18px }
+#profile .route li:not(:last-child)::after {
+  content:"";position:absolute;left:calc(50% + 10px);top:6px;
+  height:1px;width:calc(100% - 20px);background:var(--rule);
+}
+#profile .route .done { color:var(--done) }
+#profile .route .done:has(+ .done)::after { background:currentColor;opacity:.45 }
+#profile .route .check,#profile .route li:not(.done)::before {
+  position:absolute;left:50%;top:1px;transform:translateX(-50%);
+  width:11px;height:11px;display:grid;place-items:center;font-size:11px;
+}
+#profile .route li:not(.done)::before { content:"";border:1px solid currentColor;border-radius:50%;width:6px;height:6px;top:3px;opacity:.7 }
+#profile .history { margin-top:32px;padding-top:24px;border-top:1px solid var(--rule) }
+#profile .history .heading { justify-content:space-between;gap:8px }
+#profile .history h2 { font:500 19px/1.45 var(--mono);letter-spacing:-.7px }
+#profile .history .heading a { font-size:13px;color:var(--link) }
+#profile .history .heading i { margin-left:7px;font-size:11px }
+#profile .event { align-items:flex-start;margin-top:21px;gap:20px }
+#profile .event time { flex:0 0 95px;line-height:27px }
+#profile .copy { position:relative;border-left:1px solid var(--rule);padding:0 0 5px 24px }
+#profile .copy::before {
+  content:"";display:block;width:9px;height:9px;
+  position:absolute;top:9px;left:-5px;border-radius:50%;background:var(--mark);
+  box-shadow:0 0 0 4px var(--edge),0 0 0 5px var(--rule);
+}
+#profile .copy strong { font-size:16px }
+#profile .copy i { font-size:11px;color:var(--muted);margin-left:4px }
+#profile .copy p { font:500 14px/1.94 var(--prose);color:var(--text);margin-top:7px;text-wrap:pretty }
+#profile figure { flex:0 0 175px;margin-top:3px }
+#profile figure img { display:block;width:100%;border-radius:4px;box-shadow:0 2px 10px #1025362b }
+
+@media(max-width:920px) {
+  #profile .intro { grid-template-columns:174px minmax(0,1fr) }
+  #profile .bio,#profile .lists { font-size:14px }
+  #profile .schools { gap:9px 4px }
+  #profile .tags { column-gap:15px }
+  #profile .everyday .music { white-space:normal }
+  #profile .event { gap:13px }
+  #profile figure { flex-basis:141px }
+}
+@media(max-width:755px) {
+  #profile .intro { grid-template-columns:150px minmax(0,1fr);gap:18px }
+  #profile .competition { font-size:13.5px }
+  #profile .schools { font-size:13.5px }
+}
+@media(max-width:700px) {
+  #profile { padding-block:23px 26px }
+  #profile .intro { display:block }
+  #profile .contact a { width:32px;height:34px }
+  #profile .contact { gap:3px }
+  #profile .identity { flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;border:0 }
+  #profile .avatars { --size:58px }
+  #profile .name h2 { font-size:25px }
+  #profile .id>span { margin-top:2px;font-size:13.5px }
+  #profile .stories { margin-top:21px }
+  #profile .bio { font-size:14px;line-height:1.75 }
+  #profile .research { font-size:15px;line-height:2.1 }
+  #profile .research .topic { display:block }
+  #profile .rookie { font-size:19px;margin-bottom:15px }
+  #profile .tags { grid-template-columns:repeat(2,max-content);font-size:12px;line-height:1.82;gap:0 17px;margin-top:9px }
+  #profile .tags span:nth-child(5) { order:1 }
+  #profile .research .topic { text-wrap:balance }
+  #profile .everyday p { text-wrap:balance }
+  #profile .everyday p:first-child { letter-spacing:-.015em }
+  #profile .everyday .music { display:inline;white-space:normal }
+  #profile .motto { letter-spacing:.02em;font-size:14px;gap:8px;margin:20px 0 23px }
+  #profile .notes h2 { font-size:18px }
+  #profile .lists { grid-template-columns:minmax(0,1fr);row-gap:23px;margin-top:18px }
+  #profile .competition { grid-row:2;font-size:14px }
+  #profile .schools { font-size:14px;row-gap:5px }
+  #profile h3 { margin-bottom:7px }
+  #profile .history { margin-top:23px;padding-top:20px }
+  #profile .history h2 { font-size:16px }
+  #profile .event {
+    display:block;position:relative;margin:15px 0 0 5px;
+    border-left:1px solid var(--rule);padding-left:20px;
+  }
+  #profile .event time { line-height:1.8 }
+  #profile .copy { position:static;border-left:none;margin-top:4px;padding:0 }
+  #profile .copy::before { top:8px }
+  #profile figure { margin-top:14px;width:min(100%,254px) }
+}
+@media(max-width:370px) {
+  #profile .name { gap:9px }
+  #profile .contact a { width:27px }
+  #profile .avatars { --size:52px }
+  #profile .identity { gap:8px }
+  #profile .tags { column-gap:9px }
+  #profile .motto { font-size:13px;gap:4px }
+  #profile .history .heading a { font-size:12px }
+  #profile .lists,#profile .schools,#profile .competition { font-size:13px }
+  #profile .competition li { grid-template-columns:minmax(49px,.86fr) minmax(54px,1fr) minmax(95px,1.55fr);column-gap:2px }
+  #profile time,#profile .competition em { font-size:11.5px }
+}
+
+@media(max-width:330px) {
+  #profile .tags { display:flex;flex-wrap:wrap;column-gap:8px }
+}
+@media(min-width:375px) and (max-width:409px) {
+  #profile .everyday p:first-child { letter-spacing:-.035em }
+}
+
+/* Enter once on navigation. Switching only animates the portraits and copy. */
+@keyframes about-in { from { opacity:0;transform:translateY(10px) } }
+@media(prefers-reduced-motion:no-preference) {
+  #profile :is(.identity,.stories,.motto,.notes,.history) {
+    animation:about-in .48s var(--ease) backwards;
+  }
+  #profile .stories { animation-delay:55ms }
+  #profile .motto { animation-delay:90ms }
+  #profile .notes { animation-delay:125ms }
+  #profile .history { animation-delay:155ms }
+  /* Both discs turn around the same centre. Counter-rotation keeps the artwork upright. */
+  #profile .avatars { transition:scale .18s var(--ease) }
+  #profile .changed :is(.disc,.face) { transition:transform .46s cubic-bezier(.42,.02,.17,1) }
+  #profile .changed .bio { transition:opacity .23s ease-out .073s,translate .32s var(--ease) .06s }
+  #profile .changed .bio[inert] {
+    transition:opacity .12s ease,translate .14s ease,visibility 0s .13s;
+  }
+  #profile .motto,#profile h3 i { transition:color .36s }
+  @media (hover:hover) and (pointer:fine) {
+    #profile .face { transition:scale .22s var(--ease) }
+    #profile .changed .face { transition:transform .46s cubic-bezier(.42,.02,.17,1),scale .2s var(--ease) }
+    #profile[data-view="tech"] .avatars:hover .shark .face,#profile[data-view="life"] .avatars:hover .blue .face {
+      scale:1.1;
+    }
+  }
+}
