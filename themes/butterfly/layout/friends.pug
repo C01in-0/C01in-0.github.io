@@ -5,7 +5,7 @@ block content
   style
     include ../../../source/css/sheet.css
     include ../../../source/css/friends.css
-  script(type="module" data-pjax src=url_for('/js/friends.js'))
+  script(type="module" data-pjax src=url_for('/js/friends.js?v=20261230-motion'))
   friend-directory#links(aria-label="友链")
     each group, n in site.data.link
       section(class=n === 0 ? 'self' : 'friends')
@@ -18,6 +18,7 @@ block content
             - const entry = friendEntry(person)
             li(style='--tone:'+(person.tone || '81 110 148')+';--order:'+Math.floor(index/2))
               a.peer(id=entry.id href=person.link target="_blank" rel="noopener noreferrer")
+                span.spot(aria-hidden="true")
                 span.portrait
                   span.photo
                     img(width="64" height="64" src=url_for(person.thumbnail || person.avatar) alt="")

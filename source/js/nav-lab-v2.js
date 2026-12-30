@@ -2,7 +2,6 @@
   'use strict';
 
   const root = document.documentElement;
-  let scrollFrame = 0;
   let railFrame = 0;
   let scrollRail;
   let scrollThumb;
@@ -12,7 +11,7 @@
   let liquidPointerX = 0;
   let liquidResetTimer = 0;
   let arrivalTimer = 0;
-  let wasScrolled = window.scrollY > 52;
+  let wasScrolled;
 
   function requestedMode() {
     const requested = new URLSearchParams(location.search).get('navtest');
@@ -32,8 +31,8 @@
   }
 
   function updateScrollState() {
-    scrollFrame = 0;
     const isScrolled = window.scrollY > 52;
+    if (isScrolled === wasScrolled) return;
     root.classList.toggle('ops-nav-scrolled', isScrolled);
     const isArticle = Boolean(document.querySelector('#post'));
     if (wasScrolled && !isScrolled && !isArticle && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -162,11 +161,6 @@
     menus.addEventListener('pointercancel', releaseLiquid, { passive: true });
   }
 
-  function onScroll() {
-    if (scrollFrame) return;
-    scrollFrame = requestAnimationFrame(updateScrollState);
-  }
-
   function updateScrollRailState() {
     railFrame = 0;
     if (!scrollRail || !scrollThumb) return;
@@ -176,9 +170,11 @@
     const thumbHeight = Math.max(44, Math.round((viewport / content) * viewport));
     const travel = Math.max(0, viewport - thumbHeight);
     const top = maxScroll ? (window.scrollY / maxScroll) * travel : 0;
-    scrollRail.style.setProperty('--ops-scroll-thumb-size', `${thumbHeight}px`);
-    scrollRail.style.setProperty('--ops-scroll-thumb-top', `${top}px`);
-    scrollRail.hidden = maxScroll < 2;
+    updateScrollState();
+    if (scrollThumb.style.height !== `${thumbHeight}px`) scrollThumb.style.height = `${thumbHeight}px`;
+    scrollThumb.style.transform = `translate3d(0, ${top}px, 0)`;
+    const hidden = maxScroll < 2;
+    if (scrollRail.hidden !== hidden) scrollRail.hidden = hidden;
   }
 
   function requestRailPaint() {
@@ -248,7 +244,6 @@
   document.addEventListener('pjax:complete', clearSheetPending);
   window.addEventListener('pageshow', clearSheetPending);
 
-  window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('scroll', requestRailPaint, { passive: true });
   window.addEventListener('resize', requestRailPaint, { passive: true });
   window.addEventListener('blur', () => scrollRail?.classList.remove('is-active'));
