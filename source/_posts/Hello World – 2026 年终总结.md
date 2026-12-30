@@ -9,7 +9,7 @@ milestone:
     ……
     又是一年冬。
     春天啊，暖阳啊，快些来吧。
-  image: /images/blog18/04-cat.png
+  image: /images/about/winter-cat.webp
   alt: 爪子边放着一根香肠的校园小猫
 postDesc: &summary 大大方方丢脸，兴致勃勃失败，昂首挺胸再来！
 description: *summary

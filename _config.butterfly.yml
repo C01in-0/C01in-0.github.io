@@ -1074,7 +1074,7 @@ inject:
   head:
      # UI release token: bump every cohesive public UI release to prevent mixed cached generations.
      - <script>document.documentElement.classList.add('ops-wallpaper-gated')</script>
-     - <link rel="preload" as="image" href="/images/littleblogwallpaper-ui-v1.jpg?v=20260817-r10.3.2" fetchpriority="high">
+     - <link rel="preload" as="image" href="/images/littleblogwallpaper-ui-v1.jpg" fetchpriority="high">
      - <link rel="stylesheet" href="/css/custom.css?v=20260817-r10.3.2">
      - <link rel="stylesheet" href="/css/ops-fonts-r9.css?v=20260817-r10.3.2">
      - <link rel="stylesheet" href="/css/ops-v1.5.css?v=20260817-r10.3.2">
@@ -1089,7 +1089,7 @@ inject:
   bottom:
      - <script defer src="/js/wallpaper-loader-v2.js?v=20260817-r10.3.2"></script>
      - <script defer src="/js/nav-lab-v2.js?v=20261230-sheets"></script>
-     - <script defer src="/js/ops-console-v1.8.js?v=20261216-about"></script>
+     - <script defer src="/js/ops-console-v1.8.js?v=20261230-media"></script>
      - <script defer src="/js/knowledge-atlas-v2.js?v=20261216-r2"></script>
      - <script defer src="/js/article-glossary-v1.js?v=20260901-r3"></script>
     
