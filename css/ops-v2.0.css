@@ -164,8 +164,6 @@ html.ops-scroll-rail-ready::-webkit-scrollbar {
 }
 
 .ops-scroll-rail {
-  --ops-scroll-thumb-size: 46px;
-  --ops-scroll-thumb-top: 0px;
   position: fixed;
   z-index: 2147482000;
   top: 0;
@@ -191,10 +189,11 @@ html.ops-scroll-rail-ready::-webkit-scrollbar {
 
 .ops-scroll-thumb {
   position: absolute;
-  top: var(--ops-scroll-thumb-top);
+  top: 0;
   right: 1px;
   width: 3px;
-  height: var(--ops-scroll-thumb-size);
+  height: 46px;
+  will-change: transform;
   min-height: 44px;
   border-radius: 999px;
   background: rgba(45, 87, 110, 0.48);

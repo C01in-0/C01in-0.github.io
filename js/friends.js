@@ -5,7 +5,7 @@ class FriendDirectory extends HTMLElement {
     this.controller = controller
     const options = {signal:controller.signal}
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    let current, frame
+    let current, frame, x, y
     const select = peer => {
       if (current === peer) return
       cancelAnimationFrame(frame)
@@ -18,6 +18,7 @@ class FriendDirectory extends HTMLElement {
     const keyboard = () => select(this.querySelector('.peer:focus-visible'))
     for (const peer of this.querySelectorAll('.peer')) {
       const row = peer.parentElement
+      const spot = peer.querySelector('.spot')
       row.addEventListener('pointerenter', e => {
         if (e.pointerType !== 'touch') select(peer)
       }, options)
@@ -36,12 +37,13 @@ class FriendDirectory extends HTMLElement {
       peer.addEventListener('pointermove', e => {
         if (e.pointerType !== 'mouse') return
         select(peer)
-        if (reduced.matches || frame) return
-        const x = e.offsetX, y = e.offsetY
+        if (!spot || reduced.matches) return
+        x = e.offsetX
+        y = e.offsetY
+        if (frame) return
         frame = requestAnimationFrame(() => {
           frame = 0
-          peer.style.setProperty('--x',x+'px')
-          peer.style.setProperty('--y',y+'px')
+          spot.style.transform = `translate3d(${x}px,${y}px,0)`
         })
       }, options)
     }
