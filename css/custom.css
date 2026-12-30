@@ -432,8 +432,11 @@ html.prts-hide-cursor, html.prts-hide-cursor body { cursor: none !important; }
 /* Article cards keep their airy character with slightly tighter rhythm. */
 #recent-posts > .recent-post-items > .recent-post-item,
 #aside-content .card-widget {
-  /* Paint the new surface once and animate just the lift and side marker. */
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    box-shadow 0.24s ease !important;
 }
 
 #recent-posts > .recent-post-items > .recent-post-item:hover,
@@ -565,7 +568,6 @@ html.prts-hide-cursor, html.prts-hide-cursor body { cursor: none !important; }
     transition: none !important;
   }
 
-  #recent-posts > .recent-post-items > .recent-post-item:hover,
   #aside-content .card-widget:hover,
   #aside-content .card-info #card-info-btn:hover,
   #aside-content .card-info .card-info-social-icons .social-icon:hover i {
@@ -1065,10 +1067,6 @@ body.ops-palette-open {
     padding-right: 54px;
   }
 
-  #recent-posts > .recent-post-items > .recent-post-item:hover {
-    transform: none !important;
-  }
-
   #ops-command-palette {
     padding: 72px 10px 16px;
   }
@@ -1076,7 +1074,12 @@ body.ops-palette-open {
   .ops-command-footer {
     display: none;
   }
+}
 
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  #recent-posts > .recent-post-items > .recent-post-item:hover {
+    transform: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
