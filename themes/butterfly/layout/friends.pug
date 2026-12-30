@@ -1,8 +1,10 @@
 extends includes/layout.pug
 
 block content
-  link(rel="stylesheet" href=url_for('/css/sheet.css'))
-  link(rel="stylesheet" href=url_for('/css/friends.css'))
+  //- PJAX swaps the body without waiting for page-specific stylesheets.
+  style
+    include ../../../source/css/sheet.css
+    include ../../../source/css/friends.css
   script(type="module" data-pjax src=url_for('/js/friends.js'))
   friend-directory#links(aria-label="友链")
     each group, n in site.data.link

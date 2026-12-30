@@ -39,6 +39,52 @@ html :is(#links, #profile) {
   --prose: var(--reading-face);
   --mono: var(--reading-face);
 }
+
+/* Scale the three text rows together without enlarging the card or LOG. */
+#recent-posts .recent-post-info {
+  font-size: 1.08em;
+}
+@media (max-width: 768px) {
+  /* On phones LOG sits above the title, and the card can grow with the text. */
+  #recent-posts .recent-post-item > .recent-post-info > .article-title {
+    padding-right: 0;
+    -webkit-line-clamp: unset;
+    text-wrap: balance;
+  }
+}
+
+/* A thin reflection above the current page, then along the new glass edge. */
+html.sheet-pending::after,
+:is(colin-profile#profile, friend-directory#links)::before {
+  pointer-events: none;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #6bcfff 36%, #effbff 62%, #ffd7bf 76%, transparent)
+              no-repeat 50% 0 / 42% 100%;
+}
+html.sheet-pending::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10001;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.sheet-pending::after {
+    animation: sheet-glint 1.05s 90ms ease-in-out infinite backwards;
+  }
+  :is(colin-profile#profile, friend-directory#links)::before {
+    content: "";
+    position: absolute;
+    inset: -1px 14px auto;
+    height: 2px;
+    animation: sheet-glint .72s ease-out both;
+  }
+}
+@keyframes sheet-glint {
+  from { background-position-x: -72%; opacity: 0; }
+  16%, 74% { opacity: 1; }
+  to { background-position-x: 172%; opacity: 0; }
+}
+
 @media (max-width: 450px) {
   #page-header #post-info .post-title {
     font-size: clamp(21px, 6.5vw, 2.1em);

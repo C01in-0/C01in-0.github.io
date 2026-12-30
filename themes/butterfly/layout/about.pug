@@ -4,8 +4,10 @@ block content
   - const profile = site.data.about
   - const w = profile.wishes
   - const songs = profile.music
-  link(rel="stylesheet" href=url_for('/css/sheet.css'))
-  link(rel="stylesheet" href=url_for('/css/profile.css'))
+  //- Keep the sheet and its layout in the same PJAX response.
+  style
+    include ../../../source/css/sheet.css
+    include ../../../source/css/profile.css
   script(type="module" data-pjax src=url_for('/js/profile.js'))
 
   mixin icon(name, font='fas')
@@ -94,7 +96,7 @@ block content
           h3 #[+icon('building-columns')]参观高校
           ul.schools
             +list(w.universities)
-    section.history
+    section.history#hello-world
       .heading
         h2 Hello World
         a(href=url_for('/categories/Hello-World/')) 全部记录 #[+icon('arrow-right')]
