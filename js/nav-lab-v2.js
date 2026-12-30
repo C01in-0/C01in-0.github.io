@@ -239,6 +239,15 @@
     requestRailPaint();
   }
 
+  // The old view stays usable while PJAX fetches the next sheet.
+  document.addEventListener('pjax:send', event => {
+    const path = event.triggerElement?.pathname ?? (event.history === false ? location.pathname : '');
+    root.classList.toggle('sheet-pending', /^\/(about|link)(?:\/(?:index\.html)?)?$/.test(path));
+  });
+  const clearSheetPending = () => root.classList.remove('sheet-pending');
+  document.addEventListener('pjax:complete', clearSheetPending);
+  window.addEventListener('pageshow', clearSheetPending);
+
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('scroll', requestRailPaint, { passive: true });
   window.addEventListener('resize', requestRailPaint, { passive: true });
