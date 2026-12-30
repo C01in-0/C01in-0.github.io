@@ -29,8 +29,10 @@
   }
 
   function htmlToText(value) {
-    var container = document.createElement('div');
-    container.innerHTML = String(value || '');
+    // A detached div still downloads every image embedded in the search index.
+    var template = document.createElement('template');
+    template.innerHTML = String(value || '');
+    var container = template.content;
     container.querySelectorAll('script, style').forEach(function (node) { node.remove(); });
     return clean(container.textContent);
   }
@@ -147,26 +149,19 @@
     if (!/^\/posts\//.test(window.location.pathname)) return;
     var meta = document.querySelector('#post-info .meta-firstline');
     if (!meta || meta.querySelector('.ops-post-tags')) return;
-    loadSearchEntries().then(function (entries) {
-      var entry = entries.find(function (item) {
-        try {
-          return new URL(item.url, window.location.origin).pathname === window.location.pathname;
-        } catch (error) {
-          return false;
-        }
-      });
-      if (!entry || !entry.tags.length) return;
-      var group = document.createElement('span');
-      group.className = 'ops-post-tags';
-      group.innerHTML = '<span class="post-meta-separator">|</span><i class="fas fa-tags fa-fw post-meta-icon" aria-hidden="true"></i>';
-      entry.tags.forEach(function (tag) {
-        var link = document.createElement('a');
-        link.href = '/tags/' + encodeURIComponent(tag) + '/';
-        link.textContent = '#' + tag;
-        group.appendChild(link);
-      });
-      meta.appendChild(group);
+    // The article footer already has these links, including after PJAX navigation.
+    var tags = document.querySelectorAll('#post .post-meta__tag-list a.post-meta__tags');
+    if (!tags.length) return;
+    var group = document.createElement('span');
+    group.className = 'ops-post-tags';
+    group.innerHTML = '<span class="post-meta-separator">|</span><i class="fas fa-tags fa-fw post-meta-icon" aria-hidden="true"></i>';
+    tags.forEach(function (tag) {
+      var link = document.createElement('a');
+      link.href = tag.href;
+      link.textContent = '#' + clean(tag.textContent);
+      group.appendChild(link);
     });
+    meta.appendChild(group);
   }
 
   function annotatePage() {
