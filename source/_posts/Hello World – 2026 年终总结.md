@@ -3,6 +3,14 @@ title: Hello World | 2026 年终总结
 date: 2026-12-30 00:04:08
 abbrlink: 2026summary
 blog_id: 18
+milestone:
+  quote: |-
+    毕竟，Hello World 本身又有几行代码呢？
+    ……
+    又是一年冬。
+    春天啊，暖阳啊，快些来吧。
+  image: /images/blog18/04-cat.png
+  alt: 爪子边放着一根香肠的校园小猫
 postDesc: &summary 大大方方丢脸，兴致勃勃失败，昂首挺胸再来！
 description: *summary
 categories:

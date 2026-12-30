@@ -108,6 +108,7 @@
   align-items:center;min-height:35px;border-bottom:1px solid var(--rule);column-gap:4px;
 }
 #profile .competition li:first-child { margin-top:-4px }
+#profile .competition time { white-space:nowrap }
 #profile strong { font-weight:600;color:var(--ink) }
 #profile time,#profile .competition em { font:400 12.5px/1.7 var(--mono);color:var(--muted) }
 #profile .competition em { color:inherit }
@@ -139,7 +140,7 @@
 #profile .history .heading i { margin-left:7px;font-size:11px }
 #profile .event { align-items:flex-start;margin-top:21px;gap:20px }
 #profile .event time { flex:0 0 95px;line-height:27px }
-#profile .copy { position:relative;border-left:1px solid var(--rule);padding:0 0 5px 24px }
+#profile .copy { flex:1;min-width:0;position:relative;border-left:1px solid var(--rule);padding:0 0 5px 24px }
 #profile .copy::before {
   content:"";display:block;width:9px;height:9px;
   position:absolute;top:9px;left:-5px;border-radius:50%;background:var(--mark);
@@ -147,9 +148,9 @@
 }
 #profile .copy strong { font-size:16px }
 #profile .copy i { font-size:11px;color:var(--muted);margin-left:4px }
-#profile .copy p { font:500 14px/1.94 var(--prose);color:var(--text);margin-top:7px;text-wrap:pretty }
+#profile .copy p { font:500 14px/1.94 var(--prose);color:var(--text);margin-top:7px;white-space:pre-line;text-wrap:pretty }
 #profile figure { flex:0 0 175px;margin-top:3px }
-#profile figure img { display:block;width:100%;border-radius:4px;box-shadow:0 2px 10px #1025362b }
+#profile figure img { display:block;max-width:100%;max-height:144px;margin-inline:auto;border-radius:4px;box-shadow:0 2px 10px #1025362b }
 
 @media(max-width:920px) {
   #profile .intro { grid-template-columns:174px minmax(0,1fr) }
@@ -201,6 +202,7 @@
   #profile .copy { position:static;border-left:none;margin-top:4px;padding:0 }
   #profile .copy::before { top:8px }
   #profile figure { margin-top:14px;width:min(100%,254px) }
+  #profile figure img { max-height:178px;margin-inline:0 }
 }
 @media(max-width:370px) {
   #profile .name { gap:9px }

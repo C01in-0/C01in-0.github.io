@@ -30,7 +30,7 @@ wishes:
     - { name: ISCC, date: '2026.07', result: 全国一等奖, done: true }
     - { name: 安网杯, date: '2026.09', result: 二等奖, done: true }
     - { name: CCSSSC, date: '2026.04', result: 区域三等奖 }
-    - { name: CISCN, date: '2025.12', result: 初赛 }
+    - { name: CISCN, date: '2026.12.28', result: 初赛, rank: 44, total: 4920 }
     - { name: 强网杯, date: '2026.10', result: 选拔赛, rank: 359, total: 1760 }
     - { name: XCTF }
   trips:
