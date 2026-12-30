@@ -186,7 +186,8 @@
           }
         })
 
-        if (!window.fancyboxRun) {
+        // Keep plain image links and let the TOC initialize if the CDN is unavailable.
+        if (!window.fancyboxRun && window.Fancybox) {
           let options = ''
           if (Fancybox.version < '6') {
             options = {

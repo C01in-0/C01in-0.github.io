@@ -565,12 +565,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const $articleList = $article.querySelectorAll('h1,h2,h3,h4,h5,h6')
     let detectItem = ''
 
-    // Optimization: Cache header positions
+    // The entrance animation shifts the entire article without resizing it.
+    // Cache heading offsets within the article, independent of that shift.
     let headerList = []
     const updateHeaderPositions = () => {
+      const articleTop = btf.getEleTop($article)
       headerList = Array.from($articleList).map(ele => ({
-        ele,
-        top: btf.getEleTop(ele),
+        top: btf.getEleTop(ele) - articleTop,
         id: ele.id
       }))
     }
@@ -582,10 +583,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       let currentId = ''
       let currentIndex = ''
+      const readingPosition = top - btf.getEleTop($article) + 80
 
       for (let i = 0; i < headerList.length; i++) {
         const item = headerList[i]
-        if (top > item.top - 80) {
+        if (readingPosition > item.top) {
           currentId = item.id ? '#' + encodeURI(item.id) : ''
           currentIndex = i
         } else {
