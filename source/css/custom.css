@@ -22,8 +22,7 @@
 body { background-color: #2c3e50 !important; -webkit-font-smoothing: antialiased !important; -moz-osx-font-smoothing: grayscale !important; }
 #nav, #web_bg, .post-content img { will-change: transform, opacity, background; }
 
-/* The element itself is fixed. A second fixed background forces scroll repaints. */
-#web_bg { background-color: #2c3e50 !important; background-attachment: scroll !important; background-position: center center !important; background-size: cover !important; filter: brightness(0.85) contrast(1.05) saturate(1.05) !important; }
+#web_bg { background-color: #2c3e50 !important; background-attachment: fixed !important; background-position: center center !important; background-size: cover !important; filter: brightness(0.85) contrast(1.05) saturate(1.05) !important; }
 #page { background: linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.6) 100%) !important; box-shadow: 0 -10px 20px -10px rgba(0,0,0,0.05) !important; }
 [data-theme="dark"] #page { background: linear-gradient(180deg, rgba(20,20,20,0.7) 0%, rgba(20,20,20,0.6) 100%) !important; box-shadow: 0 -10px 20px -10px rgba(0,0,0,0.2) !important; }
 
@@ -432,8 +431,11 @@ html.prts-hide-cursor, html.prts-hide-cursor body { cursor: none !important; }
 /* Article cards keep their airy character with slightly tighter rhythm. */
 #recent-posts > .recent-post-items > .recent-post-item,
 #aside-content .card-widget {
-  /* Paint the new surface once and animate just the lift and side marker. */
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    box-shadow 0.24s ease !important;
 }
 
 #recent-posts > .recent-post-items > .recent-post-item:hover,
@@ -557,6 +559,12 @@ html.prts-hide-cursor, html.prts-hide-cursor body { cursor: none !important; }
   background-color: rgba(55, 145, 199, 0.78) !important;
 }
 
+@media (max-width: 768px) {
+  #web_bg {
+    background-attachment: scroll !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #recent-posts > .recent-post-items > .recent-post-item,
   #aside-content .card-widget,
@@ -565,7 +573,6 @@ html.prts-hide-cursor, html.prts-hide-cursor body { cursor: none !important; }
     transition: none !important;
   }
 
-  #recent-posts > .recent-post-items > .recent-post-item:hover,
   #aside-content .card-widget:hover,
   #aside-content .card-info #card-info-btn:hover,
   #aside-content .card-info .card-info-social-icons .social-icon:hover i {
@@ -1065,10 +1072,6 @@ body.ops-palette-open {
     padding-right: 54px;
   }
 
-  #recent-posts > .recent-post-items > .recent-post-item:hover {
-    transform: none !important;
-  }
-
   #ops-command-palette {
     padding: 72px 10px 16px;
   }
@@ -1076,7 +1079,12 @@ body.ops-palette-open {
   .ops-command-footer {
     display: none;
   }
+}
 
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  #recent-posts > .recent-post-items > .recent-post-item:hover {
+    transform: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

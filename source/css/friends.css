@@ -38,7 +38,7 @@
   border:1px solid var(--rim);
   background:linear-gradient(105deg,rgb(var(--tone)/var(--spill)),transparent 49%),var(--base);
   box-shadow:inset 0 1px var(--edge),var(--shadow);
-  transition:transform .34s var(--ease),opacity .2s;
+  transition:transform .34s var(--ease),border-color .18s,box-shadow .22s,opacity .2s;
 }
 #links .self .peer { --diameter:52px;min-height:68px;padding-block:7px;border-color:transparent;background:none;box-shadow:none }
 #links :is(.info,.byline,.desc) { min-width:0 }
@@ -57,7 +57,7 @@
   background:linear-gradient(147deg,#fffffff5 22%,#edf2f8b3 59%,#fff 94%);
   padding:2px;
   box-shadow:0 1px 3px #15395130,0 6px 12px -5px #15395142,0 8px 17px -7px rgb(var(--tone) / .26);
-  transition:transform .3s var(--ease);
+  transition:transform .3s var(--ease),box-shadow .22s;
 }
 [data-theme=dark] #links .portrait { background:#c7e3fa8a }
 #links .photo { overflow:hidden;background:#d3e3ef }
@@ -67,31 +67,30 @@
   border-radius:inherit;box-shadow:inset 0 0 0 1px #0d2a4117,inset 0 2px 3px #05172e14;
 }
 
-/* Expand a local wash from the centre, as on the live site. */
-#links .peer::before {
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+/* Keep the beam and highlight inside the same expanding, fading surface. */
+#links .wash {
+  position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
   background:var(--beam);
   transform:scale(.04);opacity:0;transition:transform .22s ease-in,opacity .15s;
 }
 /* Move one small, pre-painted highlight instead of repainting the full card. */
 #links .spot {
-  position:absolute;z-index:-1;left:0;top:0;width:256px;height:256px;
-  margin:-128px;opacity:0;transition:opacity .15s;
+  position:absolute;left:0;top:0;width:256px;height:256px;
+  margin:-128px;
   background:radial-gradient(circle 128px,var(--spot),transparent 80%);
 }
-#links .current .spot { opacity:1 }
 #links .spot:not([style]) { left:50%;top:50% }
 #links .peer::after {
   content:"";position:absolute;right:14px;bottom:9px;width:36px;height:1px;pointer-events:none;
   transform:scaleX(.4);transform-origin:right;background:var(--rule);
-  transition:transform .26s var(--ease);
+  transition:transform .26s var(--ease),background .18s;
 }
 #links .self .peer:not(.current)::after { opacity:0 }
 #links .peer.current {
   border-color:var(--active);transform:translateY(-2px);
   box-shadow:0 10px 23px -7px #1f56742b,inset 0 1px var(--edge);
 }
-#links .current::before { transform:scale(1);opacity:1;transition:transform .30s ease,opacity .13s }
+#links .current .wash { transform:scale(1);opacity:1;transition:transform .30s ease,opacity .13s }
 #links .current::after { transform:scaleX(1);background:var(--accent) }
 #links .current .portrait { transform:scale(1.04);box-shadow:0 0 0 4px #2c91c31c,0 3px 8px #18415722 }
 #links .current .arrow { transform:translate(2px,-2px);opacity:1 }
@@ -139,5 +138,5 @@
 }
 @media(prefers-reduced-motion:reduce) {
   #links .spot { left:50%;top:50%;transform:none !important }
-  #links .peer.current, #links .peer.current :is(.portrait,.arrow), #links .peer::before { transform:none }
+  #links .peer.current, #links .peer.current :is(.portrait,.arrow), #links .wash { transform:none }
 }

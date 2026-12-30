@@ -18,7 +18,8 @@ block content
             - const entry = friendEntry(person)
             li(style='--tone:'+(person.tone || '81 110 148')+';--order:'+Math.floor(index/2))
               a.peer(id=entry.id href=person.link target="_blank" rel="noopener noreferrer")
-                span.spot(aria-hidden="true")
+                span.wash(aria-hidden="true")
+                  span.spot
                 span.portrait
                   span.photo
                     img(width="64" height="64" src=url_for(person.thumbnail || person.avatar) alt="")
