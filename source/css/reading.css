@@ -1,0 +1,131 @@
+/* lxgw-wenkai-webfont 1.7.0, regular. Local WOFF2 ranges, SIL OFL in wenkai/OFL.txt. */
+@import url("./wenkai/lxgwwenkai-regular.css");
+
+/* The original web subset skips Roman numerals. Use the unmodified number
+   slice from @chinese-fonts/lxgwwenkai 3.0.0 without rewriting heading IDs.
+   Copyright 2021-2025 LXGW and 2020 The Klee Project Authors, SIL OFL 1.1. */
+@font-face {
+  font-family: "LXGW WenKai";
+  src: url("./wenkai/files/lxgwwenkai-roman.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2160-2179;
+}
+
+/* Inherit one face for Chinese, Latin and numbers. Do not override code,
+   math or icon glyphs with a universal selector. */
+:root {
+  --reading-face: "LXGW WenKai", "Kaiti SC", KaiTi, "Microsoft YaHei", sans-serif;
+  --ops-v2-ui-font: var(--reading-face);
+}
+body,
+#recent-posts .article-meta-wrap,
+#pagination .pagination > *:not(.space),
+#article-container .colin-excerpts :is(p, .excerpt-play span),
+.atlas-v2 :is(text, tspan, .atlas-v2__eyebrow, .atlas-v2__depth, .atlas-v2__result-index),
+.atlas-v2 .atlas-v2__node .atlas-v2__node-more,
+.atlas-v2__facets > span,
+.atlas-v2__mobile-branch > header,
+.atlas-v2__mobile-node small,
+.ops-command-shell :is(.ops-command-subtitle, .ops-command-category, .ops-command-footer, .ops-command-esc),
+.article-glossary-tooltip__kicker {
+  font-family: var(--reading-face);
+}
+#subtitle {
+  font-family: var(--reading-face) !important;
+}
+html :is(#links, #profile) {
+  --prose: var(--reading-face);
+  --mono: var(--reading-face);
+}
+@media (max-width: 450px) {
+  #page-header #post-info .post-title {
+    font-size: clamp(21px, 6.5vw, 2.1em);
+    text-wrap: balance;
+  }
+  #post-meta span.post-meta-categories {
+    display: inline-block;
+    max-width: 100%;
+  }
+}
+
+#post > #article-container {
+  --ink: #303439;
+  --ink-soft: #425566;
+  --ink-muted: #485f70;
+  --ink-accent: #246285;
+  --ink-link: #17628e;
+  color: var(--ink);
+}
+
+[data-theme="dark"] #post > #article-container {
+  --ink: #e0e5e9;
+  --ink-soft: #c6d3da;
+  --ink-muted: #b0c2cc;
+  --ink-accent: #a1ccdf;
+  --ink-link: #8ed3f5;
+}
+
+#post > #article-container :where(p, li, dt, dd, figcaption, blockquote):where(:not(figure.highlight *)) {
+  font-size: clamp(16px, calc(15px + 0.22vw), 18px);
+  line-height: 1.93;
+}
+#post > #article-container blockquote {
+  --ops-reading-quote-text: var(--ink-soft);
+  color: var(--ink-soft);
+}
+#post > #article-container :is(p, li, blockquote) a:not([class]) {
+  color: var(--ink-link);
+}
+/* A quiet dateline directly below the model name. The range stays together. */
+#post > #article-container > h2:has(+ .era-period) {
+  font-size: clamp(21px, 1.15rem + 0.5vw, 26px);
+  font-weight: 700;
+  line-height: 1.38;
+  margin-bottom: 0;
+}
+#post > #article-container > p.era-period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.95em;
+  row-gap: 2px;
+  margin: 7px 0 1.35em;
+  color: var(--ink-muted);
+  font-size: clamp(13px, calc(0.75rem + 0.4vw), 15px);
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+.era-period > span {
+  white-space: nowrap;
+}
+.era-period .era-dash {
+  color: var(--ink-accent);
+}
+.era-period .era-days {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.68em;
+  font-size: 1.04em;
+  line-height: 1.5;
+  color: var(--ink-accent);
+}
+.era-period .era-days::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+  opacity: 0.78;
+}
+@media (max-width: 359px) {
+  #post > #article-container > p.era-period {
+    column-gap: 0.6em;
+    font-size: 13px;
+  }
+  .era-period .era-days {
+    font-size: 1.05em;
+    gap: 0.45em;
+  }
+}

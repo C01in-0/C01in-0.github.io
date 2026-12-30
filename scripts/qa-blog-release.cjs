@@ -393,7 +393,8 @@ async function inspectAllArticleTocAlignment(page) {
           .filter(node => node.id)
           .map(node => ({ node, top: node.getBoundingClientRect().top + scrollY }));
         const target = headings.find(item => item.node.id === id);
-        scrollTo(0, Math.max(1, target.top - 20));
+        // Match the fixed header offset used by upward TOC navigation.
+        scrollTo(0, Math.max(1, target.top - 70));
         return true;
       }, heading.id);
       if (!state) continue;
@@ -404,10 +405,11 @@ async function inspectAllArticleTocAlignment(page) {
           .filter(node => node.id)
           .map(node => ({ id: node.id, top: node.getBoundingClientRect().top + currentTop }));
         const expected = headings.filter(item => currentTop > item.top - 80).at(-1)?.id || '';
-        const active = decodeURI(document.querySelector('#card-toc .toc-link.active')?.getAttribute('href') || '').replace(/^#/, '');
-        return { expected, active, scrollY: currentTop };
+        const link = document.querySelector('#card-toc .toc-link.active');
+        const active = decodeURI(link?.getAttribute('href') || '').replace(/^#/, '');
+        return { expected, active, collapsed: !!link && !link.offsetHeight, scrollY: currentTop };
       });
-      if (alignment.expected !== alignment.active) activeMismatches.push({ heading: heading.text, ...alignment });
+      if (alignment.expected !== alignment.active || alignment.collapsed) activeMismatches.push({ heading: heading.text, ...alignment });
     }
     results.push({
       path: targetPath,

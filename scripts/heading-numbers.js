@@ -1,4 +1,5 @@
 'use strict';
+const eraDates = require('../lib/era-dates.cjs');
 
 // Insert numbers after Markdown has assigned its IDs, before Hexo builds the TOC.
 // Treat skipped heading levels like Hexo's toc helper does.
@@ -7,6 +8,13 @@ const ordinal = /^(?:[一二三四五六七八九十]+、|第[一二三四五六
 
 hexo.extend.filter.register('after_post_render', data => {
   if (!/^_posts\//.test(data.source || '')) return;
+
+  // The chronology already carries its own Roman numerals and section structure.
+  const timeline = eraDates(data.content);
+  if (timeline !== data.content) {
+    data.content = timeline;
+    return;
+  }
 
   const stack = [{ level: 0, prefix: '', count: 0 }];
   data.content = data.content.replace(/(<h([1-6])\b[^>]*>)([\s\S]*?)(<\/h\2>)/gi,
