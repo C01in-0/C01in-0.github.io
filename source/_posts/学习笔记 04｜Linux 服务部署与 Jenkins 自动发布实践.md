@@ -1,5 +1,5 @@
 ---
-title: 学习笔记 04 | 从网络扫盲到 Jenkins 自动部署：一次 Linux 实习实践
+title: 学习笔记 04 | 一次 Linux 企业实习实践
 tags:
   - Linux
   - 计算机网络

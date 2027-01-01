@@ -1,5 +1,5 @@
 ---
-title: 学习笔记 02 | CTFshow_Pwn知识精炼(长期更新)
+title: 学习笔记 02 | CTFshow_Pwn知识精炼
 date: 2026-04-12 19:15:00
 blog_id: 4
 tags:

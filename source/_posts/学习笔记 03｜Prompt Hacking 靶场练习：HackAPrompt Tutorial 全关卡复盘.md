@@ -1,5 +1,5 @@
 ---
-title: 学习笔记 03 | Prompt Hacking 靶场练习：HackAPrompt Tutorial 全关复盘
+title: 学习笔记 03 | Prompt Hacking 靶场练习：HackAPrompt Tutorial 复盘
 date: 2026-07-31 00:00:00
 blog_id: 9
 tags:
