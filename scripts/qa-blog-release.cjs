@@ -79,6 +79,22 @@ async function inspect(page) {
         .map(image => image.currentSrc || image.src),
       logs: [...document.querySelectorAll('#recent-posts .recent-post-item')]
         .map(card => card.getAttribute('data-ops-index')),
+      cardTitles: [...document.querySelectorAll('#recent-posts .article-title')].map(link => {
+        const range = document.createRange();
+        range.selectNodeContents(link);
+        const rows = new Map();
+        for (const rect of range.getClientRects()) {
+          if (!rect.width) continue;
+          const y = Math.round(rect.top + rect.height / 2);
+          rows.set(y, (rows.get(y) || 0) + rect.width);
+        }
+        return {
+          text: link.textContent.trim(),
+          lines: rows.size,
+          lastLineEm: [...rows.values()].at(-1) / parseFloat(getComputedStyle(link).fontSize),
+          clipped: link.scrollHeight > link.clientHeight + 1 || link.scrollWidth > link.clientWidth + 1
+        };
+      }),
       title: title ? {
         text: title.textContent.trim(),
         clientHeight: title.clientHeight,
@@ -464,6 +480,15 @@ async function main() {
         if (result.horizontalOverflow) report.failures.push(`${viewport.name} ${targetPath} has horizontal overflow`);
         if (result.brokenImages.length) report.failures.push(`${viewport.name} ${targetPath} has broken images`);
         if (result.title && result.title.clipped) report.failures.push(`${viewport.name} ${targetPath} clips its title`);
+        for (const card of result.cardTitles) {
+          const label = `${viewport.name} ${targetPath} ${card.text}`;
+          if (card.clipped || !card.lines) report.failures.push(`Missing or clipped card title: ${label}`);
+          if (card.lines > 1 && card.lastLineEm < 2.1) {
+            report.failures.push(`Card title has a very short final line: ${label}`);
+          } else if (viewport.name === 'desktop' && card.lines > 1) {
+            console.warn(`Review wrapped card title: ${label}`);
+          }
+        }
         if (result.pagination.regular && result.pagination.regular.backgroundColor !== 'rgba(0, 0, 0, 0)') {
           report.failures.push(`${viewport.name} ${targetPath} pagination reverted to tile backgrounds`);
         }
