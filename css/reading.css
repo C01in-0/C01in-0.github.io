@@ -44,12 +44,19 @@ html :is(#links, #profile) {
 #recent-posts .recent-post-info {
   font-size: 1.08em;
 }
+/* LOG sits above the title. Let long titles use the entire row. */
+#recent-posts .recent-post-item > .recent-post-info > .article-title {
+  padding-right: 0;
+  text-wrap: balance;
+}
 @media (max-width: 768px) {
-  /* On phones LOG sits above the title, and the card can grow with the text. */
   #recent-posts .recent-post-item > .recent-post-info > .article-title {
-    padding-right: 0;
     -webkit-line-clamp: unset;
-    text-wrap: balance;
+  }
+  /* These mixed-language titles already have natural breaks at spaces. */
+  #recent-posts .article-title[title^="学习笔记"] {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 }
 
